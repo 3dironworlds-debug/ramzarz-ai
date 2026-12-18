@@ -1,0 +1,3 @@
+# Contributing
+
+Please open an issue describing the expected and observed behavior, locale, OS, Python/dependency versions, and minimal reproducible synthetic data. Do not include account secrets, private reports, model weights or personal paths. Changes to the model should include time-ordered, leakage-aware validation and a comparison against simple baselines. Changes to UI text should preserve both languages; run the offline capture command and review the actual output. Run `python -m unittest discover -s tests -v` and the verification modules before submitting a pull request. Keep changes focused and disclose limitations.

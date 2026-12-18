@@ -1,0 +1,3 @@
+# Security and responsible disclosure
+
+This research application consumes public market data and downloads third-party model files; it does not place orders. Do not store exchange credentials in the repository. Treat third-party content as untrusted. The application is not independently security audited. Report reproducible security issues through GitHub's private vulnerability reporting if enabled; otherwise request a private disclosure channel without publishing exploit details or sensitive data. Runtime databases, model files, logs and reports are ignored by Git. Do not expose them in screenshots. Do not circumvent exchange restrictions or terms of use.

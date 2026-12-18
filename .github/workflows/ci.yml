@@ -1,0 +1,33 @@
+name: Core and bilingual UI smoke checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy>=2.0,<3' 'pandas>=2.2,<3' 'scikit-learn>=1.5,<2' xgboost==3.0.5
+      - run: python -m compileall -q app tests
+      - run: python -m unittest discover -s tests -v
+      - run: python -m app.verify_alignment
+      - run: python -m app.verify_calibration
+  ui:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-ui.txt
+      - run: python -m app.capture_screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bilingual-dashboard-screenshots
+          path: |
+            assets/dashboard-en.png
+            assets/dashboard-fa.png
+            assets/SCREENSHOTS.md
