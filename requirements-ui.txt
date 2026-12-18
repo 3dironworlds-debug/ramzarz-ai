@@ -1,5 +1,5 @@
 # Only for offline Qt screenshots and non-model smoke checks.
-PySide6>=6.8,<7
+PySide6==6.8.3
 pyqtgraph>=0.13.7,<0.14
 ccxt>=4.4
 numpy>=2.0,<3

@@ -1,5 +1,11 @@
-# Real application screenshots
+# Actual application screenshots
 
-Actual screenshots are not included yet: PySide6/pyqtgraph could not be installed in the preparation environment. The social preview is a designed title banner, not an application screenshot.
+Captured on the maintainer's Windows computer from the real Qt interface in isolated preview mode. The supplied screenshots were converted from WebP to PNG with identical decoded pixels. The OHLCV data are synthetic; no live prices or model forecasts are represented.
 
-Run `CAPTURE_SCREENSHOTS.bat` with installed UI dependencies, `python -m app.capture_screenshots`, or the publisher's `-CaptureScreenshots` option. These render the actual application window in both locales using synthetic OHLCV and an isolated database; no forecast results are invented. This page will be updated automatically with the captured PNGs. GitHub Actions also produces screenshot artifacts if its UI job passes.
+## English
+
+![English dashboard](dashboard-en.png)
+
+## فارسی
+
+![Persian dashboard](dashboard-fa.png)

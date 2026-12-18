@@ -22,7 +22,7 @@ class CoreTests(unittest.TestCase):
 
     def test_language_roundtrip(self):
         with patch.object(i18n, 'PREF', self.root/'language.json'):
-            self.assertEqual(i18n.select_language(), 'fa')
+            self.assertEqual(i18n.select_language(), 'en')
             i18n.save_language('en')
             self.assertEqual(i18n.select_language(), 'en')
             self.assertEqual(i18n.tr('آماده'), 'Ready')
@@ -34,7 +34,7 @@ class CoreTests(unittest.TestCase):
     def test_invalid_language(self):
         with patch.object(i18n, 'PREF', self.root/'language.json'):
             i18n.PREF.write_text('{bad',encoding='utf-8')
-            self.assertEqual(i18n.select_language(), 'fa')
+            self.assertEqual(i18n.select_language(), 'en')
             with self.assertRaises(ValueError): i18n.save_language('xx')
 
     def test_horizon_labels(self):

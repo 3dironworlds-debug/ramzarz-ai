@@ -821,7 +821,12 @@ class MainWindow(QMainWindow):
 
         if not path.lower().endswith(".json"):
             path += ".json"
-        shutil.copy2(self.last_report_path, path)
+        try:
+            if Path(path).resolve() != self.last_report_path.resolve():
+                shutil.copy2(self.last_report_path, path)
+        except OSError as exc:
+            QMessageBox.warning(self, tr('خطا'), tr('ذخیره گزارش ناموفق بود: ') + str(exc))
+            return
         self.statusBar().showMessage((tr('گزارش در ') + f'{path}' + tr(' ذخیره شد.')), 7000)
 
     def _open_reports_folder(self):

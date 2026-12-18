@@ -6,7 +6,15 @@
 
 [فارسی](README_FA.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](docs/VALIDATION.md) · [Application screenshots](assets/SCREENSHOTS.md)
 
-**Version 0.3.5 | Python / PySide6 | XGBoost + Amazon Chronos-2 | Research preview**
+**Version 0.3.6 | Python / PySide6 | XGBoost + Amazon Chronos-2 | Research preview**
+
+## Application screenshots
+
+![English dashboard — actual Windows interface](assets/dashboard-en.png)
+
+*English dashboard in the real application, using synthetic OHLCV; no model forecasts or live prices.*
+
+[Persian dashboard (RTL)](assets/dashboard-fa.png) · [Bilingual screenshot gallery](assets/SCREENSHOTS.md)
 
 ## About the creator and AI-assisted development
 
@@ -32,7 +40,7 @@ My primary specialization is game development in Unity. I engineered this projec
 ## Windows quick start
 
 1. Install Python 3.11 (recommended) or 3.12, with Python available on PATH.
-2. Run `START.bat` to create a virtual environment, install dependencies (including PyTorch), then launch the app. The original installer attempts CUDA 11.8 PyTorch and falls back to CPU when that installation fails. Check drivers and platform compatibility separately.
+2. Run `START.bat` to create a virtual environment, install dependencies (including PyTorch), then launch the app. Both dependency files pin PySide6 6.8.3 for Windows compatibility. The original installer attempts CUDA 11.8 PyTorch and falls back to CPU when that installation fails. Check drivers and platform compatibility separately.
 3. First model setup downloads the pinned Chronos-2 snapshot (approximately 478 MB of weights). The code verifies the expected size and SHA-256. This download was not tested in the release environment.
 4. Choose an asset, synchronize its history, and run analysis. If history is stale, refresh first. Actual required history can exceed 500 candles due to feature warm-up and validation needs.
 5. Select **English** or **فارسی** in the sidebar, then close and reopen the program to apply the layout direction and language.
@@ -54,7 +62,7 @@ python -m app.verify_alignment
 python -m app.verify_calibration
 ```
 
-Ten core tests passed in the preparation environment, including a reduced CPU XGBoost fit on synthetic candles (installed XGBoost 3.1.3, not the pinned 3.0.5). The full pinned dependency stack, Qt UI and real Chronos-2/market-data runs were not tested there. GitHub Actions is configured to run the pinned XGBoost core check and Windows Qt capture separately; results remain pending until the workflow runs. See [verification details](docs/VALIDATION.md).
+The maintainer reported all 14 review tests passing on Windows, including the reduced CPU XGBoost fit. A Qt DLL import failure was resolved for screenshot capture by pinning PySide6 6.8.3; both actual Windows preview screenshots are included. The full Chronos-2/CUDA and live-market workloads have not been verified. GitHub Actions checks the pinned XGBoost core and Windows Qt capture separately; new release CI results are pending until the workflow runs. See [verification details](docs/VALIDATION.md).
 
 ## Data and contributions
 

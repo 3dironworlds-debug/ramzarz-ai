@@ -2,7 +2,7 @@ from pathlib import Path
 import os
 
 APP_NAME = "دیدبان هوشمند بازار رمزارز"
-APP_VERSION = "0.3.5"
+APP_VERSION = "0.3.6"
 
 BASE_DIR = Path(os.environ.get("RAMZARZ_RUNTIME_DIR", Path(__file__).resolve().parents[1])).resolve()
 BASE_DIR.mkdir(parents=True, exist_ok=True)

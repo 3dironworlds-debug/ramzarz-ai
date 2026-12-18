@@ -286,5 +286,7 @@
   "دریافت مستقیم 1d ناموفق بود؛ تلاش برای ساخت از 1h | symbol=%s": "Direct daily fetch failed; attempting hourly aggregation | symbol=%s",
   "ابتدا صبر کنید عملیات جاری پایان یابد.": "Finish the current task before closing the application.",
   "داده بازار قدیمی است؛ ابتدا داده را به‌روز کنید.": "Market data is stale; refresh the data first.",
-  "Chronos-2 برای بخشی از افق‌ها در دسترس نبود.": "Chronos-2 was unavailable for some horizons."
+  "Chronos-2 برای بخشی از افق‌ها در دسترس نبود.": "Chronos-2 was unavailable for some horizons.",
+  "قیمت (USDT)": "Price (USDT)",
+  "ذخیره گزارش ناموفق بود: ": "Could not save report: "
 }

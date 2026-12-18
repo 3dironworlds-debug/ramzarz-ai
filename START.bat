@@ -2,11 +2,11 @@
 setlocal EnableExtensions
 cd /d "%~dp0"
 
-title Ramzarz AI 0.3.5 - XGBoost + Chronos-2
+title Ramzarz AI 0.3.6 - XGBoost + Chronos-2
 if not exist "logs" mkdir "logs"
 
 echo ============================================================
-echo   Ramzarz AI 0.3.5 - Dual AI Setup and Launch
+echo   Ramzarz AI 0.3.6 - Dual AI Setup and Launch
 echo ============================================================
 echo.
 

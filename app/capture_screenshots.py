@@ -13,7 +13,12 @@ def main():
     with tempfile.TemporaryDirectory(prefix='ramzarz-preview-') as tmp:
         tmp = Path(tmp)
         for locale in ('en','fa'):
-            env = dict(os.environ, RAMZARZ_RUNTIME_DIR=str(tmp / locale), QT_QPA_PLATFORM='offscreen')
+            env = dict(os.environ, RAMZARZ_RUNTIME_DIR=str(tmp / locale))
+            env.setdefault('QT_QPA_PLATFORM', 'windows' if sys.platform == 'win32' else 'offscreen')
+            if sys.platform == 'win32' and os.environ.get('WINDIR'):
+                fonts = Path(os.environ['WINDIR']) / 'Fonts'
+                if fonts.is_dir():
+                    env.setdefault('QT_QPA_FONTDIR', str(fonts))
             png = tmp / f'dashboard-{locale}.png'
             subprocess.run([sys.executable,'-m','app.main','--language',locale,'--preview','--capture',str(png)], cwd=root, env=env, check=True, timeout=120)
             if not png.is_file() or png.read_bytes()[:8] != b'\x89PNG\r\n\x1a\n':

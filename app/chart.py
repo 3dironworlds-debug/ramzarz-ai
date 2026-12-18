@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pyqtgraph as pg
+from .i18n import tr
 from PySide6.QtCore import QRectF, QPointF
 from PySide6.QtGui import QPicture, QPainter
 
@@ -45,6 +46,8 @@ class PriceChart(pg.PlotWidget):
         self.getAxis("left").setTextPen("#9CA8C7")
         self.getAxis("bottom").setTextPen("#9CA8C7")
         self.setMouseEnabled(x=True, y=True)
+        self.setLabel("left", tr("قیمت (USDT)"))
+        self.setLabel("bottom", tr("زمان"))
 
     def set_dataframe(self, df, max_candles=180):
         self.clear()

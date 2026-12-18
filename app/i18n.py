@@ -6,7 +6,7 @@ from .config import DATA_DIR
 
 TRANSLATIONS = json.loads(Path(__file__).with_name('translations.json').read_text(encoding='utf-8'))
 PREF = DATA_DIR / 'language.json'
-_locale = 'fa'
+_locale = 'en'
 
 
 def language():
@@ -16,12 +16,12 @@ def language():
 def select_language(override=None):
     global _locale
     try:
-        saved = json.loads(PREF.read_text(encoding='utf-8')).get('language', 'fa')
+        saved = json.loads(PREF.read_text(encoding='utf-8')).get('language', 'en')
     except (OSError, ValueError, AttributeError):
-        saved = 'fa'
+        saved = 'en'
     choice = override if override is not None else saved
     if choice not in ('fa', 'en'):
-        choice = 'fa'
+        choice = 'en'
     _locale = choice
     return choice
 

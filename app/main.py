@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 from .i18n import tr, select_language
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt, QTimer, QLocale, QTranslator, QLibraryInfo
 from PySide6.QtWidgets import QApplication, QMessageBox
 from .config import APP_NAME, DB_PATH, EXCHANGE_ID
 from .logging_fa import install_exception_hooks, install_qt_message_handler, setup_logging
@@ -31,6 +31,11 @@ def main():
     app = QApplication([sys.argv[0]])
     app.setApplicationName(tr(APP_NAME))
     app.setLayoutDirection(Qt.RightToLeft if locale == 'fa' else Qt.LeftToRight)
+    qt_locale = QLocale("fa_IR" if locale == "fa" else "en_US")
+    QLocale.setDefault(qt_locale)
+    translator = QTranslator(app)
+    if translator.load(qt_locale, "qtbase", "_", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
+        app.installTranslator(translator)
     app.setStyleSheet(APP_QSS)
     try:
         window = MainWindow(preview=args.preview)
